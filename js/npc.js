@@ -33,7 +33,7 @@ const NPCManager = {
     {
       id: 'twin1',
       name: '첫째',
-      tileX: 15,
+      tileX: 14,
       tileY: 2,
       facing: 'left',
       sprite: 'npc_twin',
@@ -47,7 +47,7 @@ const NPCManager = {
     {
       id: 'twin2',
       name: '둘째',
-      tileX: 15,
+      tileX: 14,
       tileY: 3,
       facing: 'down',
       sprite: 'npc_twin',

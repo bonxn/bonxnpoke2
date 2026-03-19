@@ -12,6 +12,10 @@ const DO=10, DL=11, BT=12, BB=13, DK=14, CH=15, TV=16;
 const SL=17, SM=18, SR=19, BST=20, BSB=21, FT=22, FB=23;
 const TB=24, SK=25, TL=26, BTH=27, KC=28, SHR=29, RG=30, PL=31;
 const WN=32, CU=33, DB=34, DTL=35, DTR=36, DBL=37, DBR=38, ST=39, WM=40;
+// 3x3 bed tiles
+const B3TL=41, B3TM=42, B3TR=43, B3ML=44, B3MM=45, B3MR=46, B3BL=47, B3BM=48, B3BR=49;
+// 2x3 bed tiles
+const B2TL=50, B2TR=51, B2ML=52, B2MR=53, B2BL=54, B2BR=55;
 
 // Layer 0: Floor tiles (20 cols x 15 rows)
 const floor = [
@@ -37,9 +41,9 @@ const floor = [
 //
 // Upper rooms (rows 1-4):
 //   현관: cols 1-4    (4 wide interior)
-//   주방: cols 6-12   (7 wide interior)
-//   침실3: cols 13-18 (6 wide interior, carpet)
-//   Walls at col 5 and col 12/13 boundary
+//   주방: cols 6-11   (6 wide interior), shared wall at col 5 and col 12
+//   침실3: cols 13-17 (5 wide interior, carpet)
+//   Single walls at col 5 and col 12
 //
 // Lower rooms (rows 6-13):
 //   WC1: cols 1-3, rows 6-7 (3x2)
@@ -51,22 +55,22 @@ const floor = [
 const objects = [
 // col: 0    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16   17   18   19
   [  V, CTL,  WH,  WH,  WH, CTR, CTL,  WH,  WH,  WH,  WH,  WH, CTR, CTL,  WH,  WH,  WH,  WH, CTR,   V], // row 0
-  [  V,  WV, SHR,   0,  WN,  WV,  WV,  KC,  KC,  ST,   0,  FT,  WV,  WV,   0,   0,  BT,  BT,  WV,   V], // row 1
-  [  V,  DL,   0,   0,   0,  WV,  WV,   0,   0,   0,   0,  FB,  WV,  WV,  WN,   0,  BB,  BB,  WV,   V], // row 2
-  [  V,  WV,   0,   0,   0,  WV,  WV, DTL, DTR,   0,  SK,   0,  WV,  WV,   0,   0,   0,  DK,  WV,   V], // row 3
-  [  V,  WV,   0,  PL,   0,  WV,  WV, DBL, DBR,   0,   0,  DB,  WV,  WV,   0,   0,   0,  CH,  WV,   V], // row 4
+  [  V,  WV,   0,   0,   0,  WV,  KC,  KC,  KC,  ST,   0,  FT,  WV,   0,   0,B3TL,B3TM,B3TR,  WV,   V], // row 1
+  [  V,  WV,   0,   0,   0,  WV,   0,   0,   0,   0,   0,  FB,  WV,   0,   0,B3ML,B3MM,B3MR,  WV,   V], // row 2
+  [  V,  WV,   0,   0,   0,  WV,   0, DTL, DTR,   0,  SK,   0,  WV,  DK,   0,B3BL,B3BM,B3BR,  WV,   V], // row 3
+  [  V,  WV,   0,   0,   0,  WV,   0, DBL, DBR,   0,   0,  DB,  WV,  CH,   0,   0,   0,   0,  WV,   V], // row 4
 //       |---------- hallway row 5: open corridor with doors ---------|
-  [  V,   0,   0,  DO,   0,  DO,   0,   0,   0,   0,   0,   0,  DO,   0,  DO,   0,   0,  DO,   0,   V], // row 5
+  [  V,   0,   0,  DO,   0,   0,  DO,   0,   0,   0,   0,   0,   0,  DO,  DO,   0,   0,  DO,   0,   V], // row 5
 //       WC1 |     |------------ 거실 -----------|     |     |--- 침실1 ---|
-  [  V,  WV,  TL,   0,  WV,   0,   0,   0,   0,  TV,   0,   0,   0,   0,  WV,  WN,   0,   0,  WV,   V], // row 6
+  [  V,  WV,  TL,   0,  WV,   0,   0,   0,   0,  TV,   0,   0,   0,   0,  WV,   0,   0,   0,  WV,   V], // row 6
   [  V, CBL,  WH,  DO, CBR,   0,   0,   0,   0,   0,   0,   0,   0,   0,  WV,   0,   0,   0,  WV,   V], // row 7
 //       침실2|     |------------ 거실 -----------|     |     |--- 침실1 ---|
-  [  V,  WV,  WN,   0,  WV,   0,   0,   0,   0,   0,   0,   0,   0,   0,  WV,   0,  BT,   0,  WV,   V], // row 8
-  [  V,  WV,   0,   0,  DO,   0,   0,   0,   0,   0,   0,   0,   0,   0,  WV,   0,  BB,   0,  WV,   V], // row 9
-  [  V,  WV, BST,   0,  WV,   0,  SL,  SM,  SM,  SR,   0,  CU,   0,   0,  WV,   0,   0,   0,  WV,   V], // row 10
-  [  V,  WV, BSB,   0,  WV,  PL,   0,   0,  DB,   0,  RG,  RG,   0,   0,  WV,   0,  DK,   0,  WV,   V], // row 11
-  [  V,  WV,  DK,   0,  WV,   0,   0,   0,   0,   0,  RG,  RG,   0,  PL,  WV,   0,  CH,   0,  WV,   V], // row 12
-  [  V,  WV,  CH,  WN,  WV,   0,   0,   0,   0,   0,  WN,   0,   0,   0,  WV,   0,  WN,   0,  WV,   V], // row 13
+  [  V,  WV,   0,   0,  WV,   0,   0,   0,   0,   0,   0,   0,   0,   0,  WV,   0,B2TL,B2TR,  WV,   V], // row 8
+  [  V,  WV,   0,   0,  DO,   0,   0,   0,   0,   0,   0,   0,   0,   0,  WV,   0,B2ML,B2MR,  WV,   V], // row 9
+  [  V,  WV,   0,   0,  WV,   0,  SL,  SM,  SM,  SR,   0,  CU,   0,   0,  WV,   0,B2BL,B2BR,  WV,   V], // row 10
+  [  V,  WV,   0,   0,  WV,   0,   0,   0,  DB,   0,  RG,  RG,   0,   0,  WV,   0,  DK,   0,  WV,   V], // row 11
+  [  V,  WV,  DK,   0,  WV,   0,   0,   0,   0,   0,  RG,  RG,   0,   0,  WV,   0,  CH,   0,  WV,   V], // row 12
+  [  V,  WV,  CH,   0,  WV,   0,   0,   0,   0,   0,   0,   0,   0,   0,  WV,   0,   0,   0,  WV,   V], // row 13
   [  V, CBL,  WH,  WH, CBR, CBL,  WH,  WH,  WH,  WH,  WH,  WH,  WH,  WH, CBR, CBL,  WH,  WH, CBR,   V], // row 14
 ];
 
@@ -116,8 +120,8 @@ const GameMap = {
 
   rooms: [
     { name: '현관', x1: 1, y1: 1, x2: 4, y2: 4 },
-    { name: '주방', x1: 6, y1: 1, x2: 12, y2: 4 },
-    { name: '침실 3 (쌍둥이방)', x1: 13, y1: 1, x2: 18, y2: 4 },
+    { name: '주방', x1: 6, y1: 1, x2: 11, y2: 4 },
+    { name: '침실 3 (쌍둥이방)', x1: 13, y1: 1, x2: 17, y2: 4 },
     { name: '화장실 1', x1: 1, y1: 5, x2: 3, y2: 7 },
     { name: '거실', x1: 5, y1: 5, x2: 13, y2: 13 },
     { name: '침실 2 (서재)', x1: 1, y1: 8, x2: 3, y2: 13 },
@@ -136,6 +140,12 @@ const GameMap = {
     32: 'tile_window', 33: 'tile_cushion', 34: 'tile_dog_bowl',
     35: 'tile_dining_table_tl', 36: 'tile_dining_table_tr',
     37: 'tile_dining_table_bl', 38: 'tile_dining_table_br',
-    39: 'tile_stove', 40: 'tile_washing_machine'
+    39: 'tile_stove', 40: 'tile_washing_machine',
+    41: 'tile_bed_3x3_tl', 42: 'tile_bed_3x3_tm', 43: 'tile_bed_3x3_tr',
+    44: 'tile_bed_3x3_ml', 45: 'tile_bed_3x3_mm', 46: 'tile_bed_3x3_mr',
+    47: 'tile_bed_3x3_bl', 48: 'tile_bed_3x3_bm', 49: 'tile_bed_3x3_br',
+    50: 'tile_bed_2x3_tl', 51: 'tile_bed_2x3_tr',
+    52: 'tile_bed_2x3_ml', 53: 'tile_bed_2x3_mr',
+    54: 'tile_bed_2x3_bl', 55: 'tile_bed_2x3_br'
   }
 };
