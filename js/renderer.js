@@ -71,6 +71,14 @@ const Renderer = (() => {
       [TILES.DINING_TABLE_BR]: GB_LIGHT,
       [TILES.STOVE]: GB_DARK,
       [TILES.WASHING_MACHINE]: GB_WHITE,
+      // 3x3 bed
+      [TILES.BED_3x3_TL]: GB_DARK, [TILES.BED_3x3_TM]: GB_DARK, [TILES.BED_3x3_TR]: GB_DARK,
+      [TILES.BED_3x3_ML]: GB_LIGHT, [TILES.BED_3x3_MM]: GB_LIGHT, [TILES.BED_3x3_MR]: GB_LIGHT,
+      [TILES.BED_3x3_BL]: GB_LIGHT, [TILES.BED_3x3_BM]: GB_LIGHT, [TILES.BED_3x3_BR]: GB_LIGHT,
+      // 2x3 bed
+      [TILES.BED_2x3_TL]: GB_DARK, [TILES.BED_2x3_TR]: GB_DARK,
+      [TILES.BED_2x3_ML]: GB_LIGHT, [TILES.BED_2x3_MR]: GB_LIGHT,
+      [TILES.BED_2x3_BL]: GB_LIGHT, [TILES.BED_2x3_BR]: GB_LIGHT,
     };
 
     ctx.fillStyle = colors[tileId] || GB_DARK;
